@@ -353,15 +353,15 @@ function unitTitle(u) { return UT[u] || ''; }
 const RUN = { flashcards, diagram, fill, fix };
 function start(m) {
   mode = m; idx = 0; state = {};
-  if (m === 'diagram') deck = shuffleWithin(D.diagrams.filter(d => inPart(d.unit)), 'unit');
-  if (m === 'fill') deck = shuffleWithin(D.fill.filter(q => inPart(q.u)), 'u');
-  if (m === 'fix') deck = shuffleWithin(D.fix.filter(q => inPart(q.u)), 'u');
+  if (m === 'diagram') deck = shuffleByPart(D.diagrams.filter(d => inPart(d.unit)), d => d.unit);
+  if (m === 'fill') deck = shuffleByPart(D.fill.filter(q => inPart(q.u)), q => q.u);
+  if (m === 'fix') deck = shuffleByPart(D.fix.filter(q => inPart(q.u)), q => q.u);
   document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false'));
   document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.part === part));
   showScore(); RUN[m]();
 }
-// keep the book's order of units, but mix the items inside each unit
-function shuffleWithin(arr, key) { const g = {}; arr.forEach(x => (g[x[key]] = g[x[key]] || []).push(x)); return Object.keys(g).map(Number).sort((a, b) => a - b).flatMap(k => shuffle(g[k])); }
+// keep the parts in book order (I to V), but mix every item inside each part; a new order each time a practice starts
+function shuffleByPart(arr, unitOf) { const g = {}; arr.forEach(x => (g[PART(unitOf(x))] = g[PART(unitOf(x))] || []).push(x)); return ['I', 'II', 'III', 'IV', 'V'].filter(p => g[p]).flatMap(p => shuffle(g[p])); }
 function route() { const m = location.hash.slice(1); start(RUN[m] ? m : 'flashcards'); }
 document.querySelectorAll('.pill').forEach(p => p.onclick = () => { part = p.dataset.part; store.set('part', part); start(mode); });
 window.addEventListener('hashchange', route);

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar Practice</title>
+<meta name="theme-color" content="#1F2A44">
+<meta name="description" content="Practice for Accelerated Grammar & Sentence Diagramming: flashcards, diagramming, fill in the blank, and fix the error.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient classroom teacher; calm, warm, clear for English learners.
+   IDEA: the student's own notebook page, ruled in blue, ink in navy.
+   PICTURE: the working exercise itself, large, on ruled paper under a navy masthead.
+   COLOUR and TYPE: the series' navy, gold rule, burgundy for corrections; Gelasio throughout.
+   LAYOUT: masthead with mode tabs and a Part filter; one exercise card; actions in a row beneath. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#EEF1F6,#0F1420);--paper:light-dark(#FFFFFF,#182033);--ink:light-dark(#1B1F2A,#E9ECF3);
+ --muted:light-dark(#5A6272,#A9B1C2);--navy:#1F2A44;--navy-ink:light-dark(#1F2A44,#C9D3EE);
+ --gold:light-dark(#9C7A35,#D2AE62);--burg:light-dark(#8A1F2A,#F08A92);--ok:light-dark(#1E6B3A,#7FD49C);
+ --rule:light-dark(#D3E0F2,#26324A);--margin:light-dark(#EBA8AC,#7A3A42);--chip:light-dark(#F3F5FA,#22304A);
+ --line:light-dark(#C9CFDA,#33405A);--slot:light-dark(#F6F8FC,#1E2840)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Gelasio,Georgia,"Times New Roman",serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--navy);color:#F3EEE2;padding:18px max(4vw,14px) 0}
+.top{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;justify-content:space-between}
+h1{margin:0;font-size:clamp(26px,4.4vw,36px);line-height:1.05;font-weight:700}
+.sub{margin:4px 0 0;font-size:14px;font-style:italic;color:#D9CFB8}
+.score{font-size:14px;color:#D9CFB8;padding-bottom:4px}
+nav{max-width:980px;margin:14px auto 0;display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#E8E2D2;text-decoration:none;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;font-weight:600;font-size:16px}
+.short{display:none}
+@media(max-width:560px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav a{padding:12px 4px;text-align:center;font-size:15px}.long{display:none}.short{display:inline}}
+nav a[aria-current=page]{background:var(--bg);color:var(--navy-ink)}
+nav a:hover{background:rgba(255,255,255,.08)}nav a[aria-current=page]:hover{background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.filters span{font-size:14px;color:var(--muted);margin-right:2px}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.pill[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .pill[aria-pressed=true],:root:not([data-theme=light]) .pill[aria-pressed=true]{border-color:var(--gold)}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 28px rgba(20,30,60,.08);position:relative;overflow:hidden;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 18px;padding:22px 22px 22px 56px}
+.card::before{content:"";position:absolute;left:38px;top:0;bottom:0;border-left:2px solid var(--margin)}
+.meta{font-size:14px;color:var(--muted);margin:0 0 6px}
+.meta b{color:var(--gold);font-weight:700}
+.dir{font-size:16px;margin:0 0 12px;color:var(--navy-ink);font-weight:600}
+.sentence{font-size:clamp(20px,3.2vw,26px);line-height:1.45;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 18px;min-height:46px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root:not([data-theme=light]) .btn.primary{border-color:var(--gold)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .btn.primary{border-color:var(--navy)}}
+.btn:disabled{opacity:.45;cursor:default}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:light-dark(#E7F4EC,#16301F);color:var(--ok)}
+.feedback.bad{background:light-dark(#FBEAEC,#3A1C22);color:var(--burg)}
+.feedback p{margin:4px 0 0;color:var(--ink)}
+/* flashcards */
+.flash{min-height:250px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none}
+.term{font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:700;color:var(--navy-ink);margin:6px 0}
+.def{font-size:clamp(19px,2.8vw,23px);line-height:1.45;margin:6px 0}
+.hint{font-size:14px;color:var(--muted);font-style:italic}
+.progress{height:6px;background:var(--rule);border-radius:3px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:12px 14px;min-height:50px;cursor:pointer;font-size:18px}
+.opt.right{border-color:var(--ok);background:light-dark(#E7F4EC,#16301F);color:var(--ok);font-weight:700}
+.opt.wrong{border-color:var(--burg);background:light-dark(#FBEAEC,#3A1C22);color:var(--burg);text-decoration:line-through}
+.blank{display:inline-block;min-width:4.2em;border-bottom:2px solid var(--navy-ink);text-align:center;color:var(--ok);font-weight:700}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:18px 14px 18px 40px}.card::before{left:26px}}
+/* fix it */
+.tok{display:inline-block;border:none;background:none;padding:2px 3px;margin:0 1px;border-radius:6px;cursor:pointer;font-size:inherit;line-height:1.3;border-bottom:2px dotted transparent}
+.tok:hover{border-bottom-color:var(--line)}
+.tok.miss{background:light-dark(#FBEAEC,#3A1C22);color:var(--burg)}
+.tok.found{color:var(--burg);text-decoration:line-through;font-weight:700}
+.tok.fixed{color:var(--ok);font-weight:700;text-decoration:none}
+.punct{display:inline;margin-left:-3px}
+/* diagram */
+.dwrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0 12px}
+.dwrap svg{display:block;margin:0 auto;color:var(--navy-ink);font-family:Gelasio,Georgia,serif}
+.slot rect{fill:var(--slot);stroke:var(--gold);stroke-width:.9;stroke-dasharray:3 2;rx:3}
+.slot.sel rect{stroke:var(--navy-ink);stroke-width:1.6;stroke-dasharray:none;fill:light-dark(#FFF6DF,#3A3218)}
+.slot.filled rect{fill:transparent;stroke:transparent}
+.slot.ok rect{fill:light-dark(#E2F3E8,#173323);stroke:var(--ok);stroke-dasharray:none}
+.slot.bad rect{fill:light-dark(#FBE4E7,#3E1D24);stroke:var(--burg);stroke-dasharray:none}
+.slot{cursor:pointer;outline:none}.slot:focus-visible rect{stroke:var(--gold);stroke-width:2.4;stroke-dasharray:none}
+.slot text{fill:var(--navy-ink)}.slot.bad text{fill:var(--burg)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:17px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.chip:disabled{visibility:hidden}
+.rule{font-size:15px;margin:10px 0 0;color:var(--ink)}.rule b{color:var(--burg)}
+.done{text-align:center;padding:30px 10px}
+.done .term{margin-bottom:10px}
+footer{max-width:980px;margin:0 auto;padding:0 max(4vw,14px) 30px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1>Grammar Practice</h1><p class="sub">Accelerated Grammar &amp; Sentence Diagramming</p></div>
+  <div class="score" id="score" aria-live="polite"></div>
+ </div>
+ <nav aria-label="Practice modes">
+  <a href="#flashcards" data-mode="flashcards">Flashcards</a>
+  <a href="#diagram" data-mode="diagram">Diagram</a>
+  <a href="#fill" data-mode="fill"><span class="long">Fill in the Blank</span><span class="short">Fill In</span></a>
+  <a href="#fix" data-mode="fix"><span class="long">Fix the Error</span><span class="short">Fix It</span></a>
+ </nav>
+</header>
+<main>
+ <div class="filters" role="group" aria-label="Choose a part of the book">
+  <span>Part:</span>
+  <button class="pill" data-part="all">All</button>
+  <button class="pill" data-part="I" title="The Simple Sentence">I</button>
+  <button class="pill" data-part="II" title="Complements and Verb Forms">II</button>
+  <button class="pill" data-part="III" title="Pronouns and Appositives">III</button>
+  <button class="pill" data-part="IV" title="Verbals">IV</button>
+  <button class="pill" data-part="V" title="Clauses and Sentence Mastery">V</button>
+ </div>
+ <div id="view"></div>
+</main>
+<footer>Part I: The Simple Sentence · II: Complements and Verb Forms · III: Pronouns and Appositives · IV: Verbals · V: Clauses and Sentence Mastery</footer>
+<script src="data.js"></script>
+<script>
+{
+const D = window.GDATA, view = document.getElementById('view'), scoreEl = document.getElementById('score');
+const PART = u => u <= 8 ? 'I' : u <= 14 ? 'II' : u <= 20 ? 'III' : u <= 26 ? 'IV' : 'V';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = { get(k, d) { try { const v = localStorage.getItem('gp_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('gp_' + k, JSON.stringify(v)); } catch (e) {} } };
+let part = store.get('part', 'all');
+let tally = store.get('tally', { diagram: [0, 0], fill: [0, 0], fix: [0, 0], flashcards: [0, 0] });
+let mode = 'flashcards', deck = [], idx = 0, state = {};
+const NAMES = { flashcards: 'cards known', diagram: 'diagrams correct', fill: 'correct', fix: 'fixed' };
+
+function showScore() { const t = tally[mode]; scoreEl.textContent = t[1] ? `${t[0]} of ${t[1]} ${NAMES[mode]}` : ''; }
+function mark(ok) { tally[mode][1]++; if (ok) tally[mode][0]++; store.set('tally', tally); showScore(); }
+function inPart(u) { return part === 'all' || PART(u) === part; }
+function meta(u, title) { return `<p class="meta"><b>Unit ${u}</b> · ${esc(title || '')}</p>`; }
+function bar() { return `<div class="progress" aria-hidden="true"><i style="width:${deck.length ? Math.round(idx / deck.length * 100) : 0}%"></i></div>`; }
+function finished(msg) {
+  view.innerHTML = `<div class="card done"><p class="term">Well done!</p><p class="def">${esc(msg)}</p>
+   <div class="actions" style="justify-content:center"><button class="btn primary" id="again">Practice again</button></div></div>`;
+  document.getElementById('again').onclick = () => start(mode);
+}
+function empty() { view.innerHTML = `<div class="card"><p class="def">There are no items for this part yet. Choose another part.</p></div>`; }
+
+/* ---------- Flashcards ---------- */
+function flashcards() {
+  if (!state.queue) { state.queue = shuffle(D.terms.filter(t => inPart(t.u))); state.known = 0; state.total = state.queue.length; }
+  if (!state.total) return empty();
+  if (!state.queue.length) return finished(`You know all ${state.total} terms in this set.`);
+  const c = state.queue[0], flipped = !!state.flipped;
+  view.innerHTML = `<div class="card flash" id="fc" role="button" tabindex="0" aria-label="Flip card">
+    ${meta(c.u, c.title)}
+    ${flipped ? `<p class="term" style="font-size:20px">${esc(c.t)}</p><p class="def">${esc(c.d)}</p>`
+              : `<p class="term">${esc(c.t)}</p><p class="hint">Say the definition. Then tap to check.</p>`}
+   </div>
+   <div class="actions">
+    ${flipped ? `<button class="btn primary" id="know">I knew it</button><button class="btn" id="again">Study again</button>`
+              : `<button class="btn primary" id="flip">Show definition</button>`}
+   </div>
+   <div class="progress" aria-hidden="true"><i style="width:${Math.round(state.known / state.total * 100)}%"></i></div>
+   <p class="meta" style="margin-top:6px">${state.known} of ${state.total} known · ${state.queue.length} left</p>`;
+  const flip = () => { state.flipped = !state.flipped; flashcards(); };
+  const fc = document.getElementById('fc'); fc.onclick = flip; fc.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+  if (!flipped) document.getElementById('flip').onclick = flip;
+  else {
+    document.getElementById('know').onclick = () => { state.queue.shift(); state.known++; state.flipped = false; mark(true); flashcards(); };
+    document.getElementById('again').onclick = () => { const x = state.queue.shift(); state.queue.splice(Math.min(3, state.queue.length), 0, x); state.flipped = false; mark(false); flashcards(); };
+  }
+}
+
+/* ---------- Fill in the blank ---------- */
+function fill() {
+  if (!deck.length) return empty();
+  if (idx >= deck.length) return finished(`You finished all ${deck.length} sentences in this set.`);
+  const q = deck[idx], opts = state.opts || (state.opts = shuffle([q.a, ...q.o]));
+  const [a, b] = q.s.split('___');
+  view.innerHTML = `<div class="card">${meta(q.u, unitTitle(q.u))}<p class="dir">Choose the word that completes the sentence.</p>
+    <p class="sentence">${esc(a)}<span class="blank" id="blank">${state.answered ? esc(q.a) : '&nbsp;'}</span>${esc(b)}</p>
+    <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+    <div class="feedback" id="fb" aria-live="polite"></div></div>
+   <div class="actions"><button class="btn primary" id="next" ${state.answered ? '' : 'disabled'}>Next</button></div>${bar()}`;
+  view.querySelectorAll('.opt').forEach(btn => btn.onclick = () => {
+    if (state.answered) return;
+    const pick = opts[+btn.dataset.i], fb = document.getElementById('fb');
+    if (pick === q.a) {
+      btn.classList.add('right'); state.answered = true; mark(!state.missed);
+      document.getElementById('blank').textContent = q.a;
+      fb.className = 'feedback show good'; fb.innerHTML = `<strong>Correct!</strong><p>${esc(q.e)}</p>`;
+      view.querySelectorAll('.opt').forEach(x => x.disabled = true); document.getElementById('next').disabled = false; document.getElementById('next').focus();
+    } else {
+      btn.classList.add('wrong'); btn.disabled = true; state.missed = true;
+      fb.className = 'feedback show bad'; fb.innerHTML = `<strong>Not quite. Try again.</strong>`;
+    }
+  });
+  document.getElementById('next').onclick = () => { idx++; state = {}; fill(); };
+}
+
+/* ---------- Fix the error ---------- */
+function parseFix(s) {
+  const m = s.match(/^(.*)\[([^\]]+)\](.*)$/), opts = m[2].split('|');
+  const toks = [], push = (str, isErr) => {
+    if (isErr) { toks.push({ w: opts[0], err: true }); return; }
+    str.split(/(\s+)/).forEach(p => { if (!p.trim()) return; const mm = p.match(/^(.*?)([.,!?;:]*)$/); if (mm[1]) toks.push({ w: mm[1] }); if (mm[2]) toks.push({ w: mm[2], punct: true }); });
+  };
+  push(m[1]); push('', true); push(m[3]);
+  return { toks, wrong: opts[0], right: opts[1], choices: opts.slice(1) };
+}
+function fix() {
+  if (!deck.length) return empty();
+  if (idx >= deck.length) return finished(`You fixed all ${deck.length} sentences in this set.`);
+  const q = deck[idx], P = state.p || (state.p = parseFix(q.s));
+  const stage = state.stage || 'find';
+  const html = P.toks.map((t, i) => {
+    if (t.punct) return `<span class="punct">${esc(t.w)}</span>`;
+    const space = i === 0 ? '' : ' ';
+    if (t.err && stage === 'done') return `${space}<span class="tok fixed">${esc(P.right)}</span>`;
+    if (t.err && stage === 'choose') return `${space}<span class="tok found">${esc(t.w)}</span>`;
+    return `${space}<button class="tok${state.missTok === i ? ' miss' : ''}" data-i="${i}">${esc(t.w)}</button>`;
+  }).join('');
+  const choices = state.choices || (state.choices = shuffle(P.choices));
+  view.innerHTML = `<div class="card">${meta(q.u, unitTitle(q.u))}
+    <p class="dir">${stage === 'find' ? 'Each sentence has one mistake. Tap the wrong word.' : stage === 'choose' ? `Good! Now choose the correct form of <em>${esc(P.wrong)}</em>.` : 'Fixed!'}</p>
+    <p class="sentence">${html}</p>
+    ${stage === 'choose' ? `<div class="opts">${choices.map((o, i) => `<button class="opt" data-c="${i}">${esc(o)}</button>`).join('')}</div>` : ''}
+    <div class="feedback" id="fb" aria-live="polite"></div></div>
+   <div class="actions"><button class="btn primary" id="next" ${stage === 'done' ? '' : 'disabled'}>Next</button></div>${bar()}`;
+  const fb = document.getElementById('fb');
+  if (state.msg) { fb.className = 'feedback show ' + state.msg[0]; fb.innerHTML = state.msg[1]; }
+  if (stage === 'find') view.querySelectorAll('button.tok').forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (P.toks[i].err) { state.stage = 'choose'; state.msg = null; state.missTok = null; }
+    else { state.missed = true; state.missTok = i; state.msg = ['bad', `<strong>That word is correct. Look again.</strong>`]; }
+    fix();
+  });
+  if (stage === 'choose') view.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    const pick = choices[+b.dataset.c];
+    if (pick === P.right) { state.stage = 'done'; mark(!state.missed); state.msg = ['good', `<strong>Correct!</strong><p>${esc(q.e)}</p>`]; fix(); document.getElementById('next').focus(); }
+    else { state.missed = true; b.classList.add('wrong'); b.disabled = true; fb.className = 'feedback show bad'; fb.innerHTML = '<strong>Not quite. Try again.</strong>'; }
+  });
+  document.getElementById('next').onclick = () => { idx++; state = {}; fix(); };
+}
+
+/* ---------- Diagram ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function diagram() {
+  if (!deck.length) return empty();
+  if (idx >= deck.length) return finished(`You diagrammed all ${deck.length} sentences in this set.`);
+  const q = deck[idx];
+  if (!state.place) {
+    state.place = q.slots.map(s => s.fixed ? s.t : null);
+    state.chips = shuffle(q.slots.map((s, i) => ({ t: s.t, slot: i })).filter(c => !q.slots[c.slot].fixed)).map((c, k) => ({ id: k, t: c.t, used: false }));
+    state.from = q.slots.map(() => null); state.sel = null; state.selSlot = null; state.checked = false;
+  }
+  view.innerHTML = `<div class="card">${meta(q.unit, q.title)}
+    <p class="dir">Put each word on its line. Tap a word, then tap a box.</p>
+    <p class="sentence">${esc(q.sentence)}</p>
+    <div class="dwrap" id="dwrap"></div>
+    <div class="bank" id="bank" aria-label="Word bank"></div>
+    <p class="rule" id="rule" hidden><b>Remember:</b> ${esc(q.rule)}</p>
+    <div class="feedback" id="fb" aria-live="polite"></div></div>
+   <div class="actions">
+    <button class="btn primary" id="check">Check</button>
+    <button class="btn" id="hint">Hint</button>
+    <button class="btn" id="clear">Clear</button>
+    <button class="btn" id="show">Show answer</button>
+    <button class="btn" id="next">Next</button>
+   </div>${bar()}`;
+  drawDiagram(q); drawBank();
+  document.getElementById('hint').onclick = () => { document.getElementById('rule').hidden = false; };
+  document.getElementById('clear').onclick = () => { state.place = null; diagram(); };
+  document.getElementById('show').onclick = () => { if (!state.checked) { mark(false); state.checked = true; } state.place = q.slots.map(s => s.t); state.chips.forEach(c => c.used = true); state.shown = true; drawDiagram(q); drawBank(); feedback('bad', '<strong>Here is the answer.</strong><p>Study it, then try the next sentence.</p>'); };
+  document.getElementById('next').onclick = () => { idx++; state = {}; diagram(); };
+  document.getElementById('check').onclick = () => {
+    const open = state.place.some(p => p == null);
+    if (open) return feedback('bad', '<strong>Fill every box first.</strong>');
+    const wrong = q.slots.filter((s, i) => state.place[i] !== s.t).length;
+    if (!state.checked) { mark(wrong === 0); state.checked = true; }
+    state.marks = true; drawDiagram(q);
+    feedback(wrong ? 'bad' : 'good', wrong ? `<strong>${wrong} word${wrong > 1 ? 's are' : ' is'} in the wrong place.</strong><p>Tap a red word to send it back, then try again.</p>` : `<strong>Correct! Your diagram matches.</strong><p>${esc(q.rule)}</p>`);
+  };
+}
+function feedback(kind, html) { const fb = document.getElementById('fb'); fb.className = 'feedback show ' + kind; fb.innerHTML = html; }
+function drawDiagram(q) {
+  const wrap = document.getElementById('dwrap'), [x, y, w, h] = q.vb;
+  const avail = wrap.clientWidth - 16, scale = Math.max(innerWidth < 600 ? 1.45 : 1.2, Math.min(2.3, avail / w));
+  let s = `<svg xmlns="${NS}" viewBox="${x} ${y} ${w} ${h}" width="${(w * scale).toFixed(0)}" height="${(h * scale).toFixed(0)}" role="img" aria-label="Diagram of: ${esc(q.sentence)}">${q.lines}`;
+  q.slots.forEach((sl, i) => {
+    const val = state.place[i], bw = Math.max(sl.w + 8, 30), off = sl.a === 'middle' ? -bw / 2 : sl.a === 'end' ? -bw : 0;
+    const tr = `translate(${sl.x} ${sl.y}) rotate(${sl.r})`;
+    const txt = val != null ? `<text x="${sl.a === 'middle' ? 0 : sl.a === 'end' ? -4 : 4}" y="0" text-anchor="${sl.a}" font-size="${sl.s}"${sl.i ? ' font-style="italic"' : ''}>${esc(val)}</text>` : '';
+    if (sl.fixed) { s += `<g transform="${tr}">${txt}</g>`; return; }
+    let cls = 'slot' + (val != null ? ' filled' : '') + (state.selSlot === i ? ' sel' : '');
+    if (state.marks && val != null) cls += val === sl.t ? ' ok' : ' bad';
+    s += `<g class="${cls}" data-s="${i}" transform="${tr}" tabindex="0" role="button" aria-label="${val != null ? 'Box with ' + esc(val) : 'Empty box'}"><rect x="${off}" y="${-sl.s * .95}" width="${bw}" height="${sl.s * 1.3}"/>${txt}</g>`;
+  });
+  wrap.innerHTML = s + '</svg>';
+  let note = document.getElementById('swipe'); if (!note) { note = document.createElement('p'); note.id = 'swipe'; note.className = 'hint'; note.style.margin = '-6px 0 10px'; wrap.after(note); }
+  note.textContent = wrap.scrollWidth > wrap.clientWidth + 4 ? 'Swipe the diagram sideways to see all of it.' : '';
+  wrap.querySelectorAll('.slot').forEach(g => {
+    const act = () => slotTap(+g.dataset.s, q);
+    g.addEventListener('click', act); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+  });
+}
+function drawBank() {
+  const bank = document.getElementById('bank');
+  bank.innerHTML = state.chips.map(c => `<button class="chip" data-c="${c.id}" aria-pressed="${state.sel === c.id}" ${c.used ? 'disabled' : ''}>${esc(c.t)}</button>`).join('');
+  bank.querySelectorAll('.chip').forEach(b => b.onclick = () => chipTap(+b.dataset.c));
+}
+function place(slot, chipId, q) {
+  const c = state.chips.find(c => c.id === chipId); c.used = true;
+  state.place[slot] = c.t; state.from[slot] = chipId; state.sel = null; state.selSlot = null; state.marks = false;
+  drawDiagram(q); drawBank(); document.getElementById('fb').className = 'feedback';
+}
+function chipTap(id) {
+  const q = deck[idx];
+  if (state.shown) return;
+  if (state.selSlot != null && state.place[state.selSlot] == null) return place(state.selSlot, id, q);
+  state.sel = state.sel === id ? null : id; drawBank();
+}
+function slotTap(i, q) {
+  if (state.shown) return;
+  if (state.place[i] != null) {   // send the word back to the bank
+    const c = state.chips.find(c => c.id === state.from[i]); if (c) c.used = false;
+    state.place[i] = null; state.from[i] = null; state.marks = false; drawDiagram(q); drawBank(); return;
+  }
+  if (state.sel != null) return place(i, state.sel, q);
+  state.selSlot = state.selSlot === i ? null : i; drawDiagram(q);
+}
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (mode === 'diagram' && deck[idx] && state.place) drawDiagram(deck[idx]); }, 150); });
+
+/* ---------- routing ---------- */
+const UT = {}; D.diagrams.forEach(d => UT[d.unit] = d.title); D.terms.forEach(t => UT[t.u] = UT[t.u] || t.title);
+function unitTitle(u) { return UT[u] || ''; }
+const RUN = { flashcards, diagram, fill, fix };
+function start(m) {
+  mode = m; idx = 0; state = {};
+  if (m === 'diagram') deck = shuffleWithin(D.diagrams.filter(d => inPart(d.unit)), 'unit');
+  if (m === 'fill') deck = shuffleWithin(D.fill.filter(q => inPart(q.u)), 'u');
+  if (m === 'fix') deck = shuffleWithin(D.fix.filter(q => inPart(q.u)), 'u');
+  document.querySelectorAll('nav a').forEach(a => a.setAttribute('aria-current', a.dataset.mode === m ? 'page' : 'false'));
+  document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.part === part));
+  showScore(); RUN[m]();
+}
+// keep the book's order of units, but mix the items inside each unit
+function shuffleWithin(arr, key) { const g = {}; arr.forEach(x => (g[x[key]] = g[x[key]] || []).push(x)); return Object.keys(g).map(Number).sort((a, b) => a - b).flatMap(k => shuffle(g[k])); }
+function route() { const m = location.hash.slice(1); start(RUN[m] ? m : 'flashcards'); }
+document.querySelectorAll('.pill').forEach(p => p.onclick = () => { part = p.dataset.part; store.set('part', part); start(mode); });
+window.addEventListener('hashchange', route);
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+}
+</script>
+</body>
+</html>
